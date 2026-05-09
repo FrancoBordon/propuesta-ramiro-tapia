@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta Digital — Estudio Jurídico Ramiro Tapia</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0D1B2A;
+  --navy2: #112236;
+  --navy3: #162C44;
+  --navy4: #1E3A52;
+  --gold: #B8973A;
+  --gold2: #D4AF50;
+  --gold3: #E8CC7A;
+  --goldpale: #F5E9C0;
+  --cream: #F8F5EE;
+  --white: #FFFFFF;
+  --gray: #8A9BAD;
+  --gray2: #B8C5D0;
+  --red: #C0392B;
+  --green: #2E7D52;
+  --text: #E8EDF2;
+  --text2: #A8B8C8;
+  --sh: 0 4px 32px rgba(0,0,0,0.35);
+}
+ 
+* { margin:0; padding:0; box-sizing:border-box; }
+ 
+body {
+  background: var(--navy);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+}
+ 
+/* ── COVER ── */
+.cover {
+  min-height: 100vh;
+  background: var(--navy2);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 48px 64px;
+  position: relative;
+  overflow: hidden;
+}
+ 
+.cover::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold2), var(--gold3), var(--gold2), transparent);
+}
+ 
+.cover::after {
+  content: 'LEX';
+  position: absolute;
+  bottom: -60px; right: -40px;
+  font-family: 'Playfair Display', serif;
+  font-size: 320px;
+  font-weight: 700;
+  color: rgba(184,151,58,0.04);
+  letter-spacing: -0.04em;
+  user-select: none;
+  pointer-events: none;
+}
+ 
+/* Escudo decorativo SVG */
+.escudo {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 500px; height: 500px;
+  opacity: 0.03;
+  pointer-events: none;
+}
+ 
+.cover-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  z-index: 2;
+}
+ 
+.studio-badge {
+  display: flex; align-items: center; gap: 12px;
+}
+ 
+.studio-icon {
+  width: 44px; height: 44px;
+  background: var(--gold);
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: 0.05em;
+}
+ 
+.studio-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+ 
+.studio-sub {
+  font-size: 10px;
+  color: var(--gold3);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+ 
+.cover-pill {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--gold2);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  border: 1px solid rgba(184,151,58,0.35);
+  padding: 7px 18px;
+  border-radius: 2px;
+}
+ 
+.cover-hero {
+  z-index: 2;
+  align-self: center;
+  padding: 48px 0;
+}
+ 
+.cover-eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--gold2);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  display: flex; align-items: center; gap: 14px;
+}
+ 
+.cover-eyebrow::before {
+  content: '';
+  width: 32px; height: 1px;
+  background: var(--gold);
+  opacity: 0.6;
+}
+ 
+.cover-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(44px, 6vw, 80px);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+ 
+.cover-title em {
+  font-style: italic;
+  color: var(--gold2);
+}
+ 
+.cover-subtitle {
+  font-size: 18px;
+  font-weight: 300;
+  color: var(--text2);
+  margin-top: 20px;
+  margin-bottom: 40px;
+  max-width: 580px;
+  line-height: 1.7;
+}
+ 
+.cover-chips {
+  display: flex; gap: 12px; flex-wrap: wrap;
+}
+ 
+.chip {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--gold3);
+  background: rgba(184,151,58,0.1);
+  border: 1px solid rgba(184,151,58,0.2);
+  padding: 6px 16px;
+  border-radius: 2px;
+  letter-spacing: 0.08em;
+}
+ 
+.cover-bottom {
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-top: 36px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+ 
+.cover-client { font-size: 12px; color: var(--text2); text-transform: uppercase; letter-spacing: 0.15em; }
+.cover-client strong { display: block; font-size: 20px; font-weight: 700; color: var(--white); letter-spacing: 0.04em; margin-top: 4px; font-family: 'Playfair Display', serif; }
+.cover-date { font-size: 11px; color: var(--text2); text-align: right; letter-spacing: 0.1em; }
+ 
+/* ── DIVIDERS ── */
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(184,151,58,0.4), transparent);
+  margin: 0;
+}
+ 
+/* ── SECTION BASE ── */
+section { padding: 80px 64px; position: relative; }
+ 
+.s-header {
+  display: flex; align-items: flex-start; gap: 24px; margin-bottom: 56px;
+}
+ 
+.s-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 80px; line-height: 1;
+  color: rgba(184,151,58,0.12);
+  letter-spacing: -0.02em;
+  min-width: 90px;
+  flex-shrink: 0;
+}
+ 
+.s-label {
+  font-size: 10px; font-weight: 600;
+  color: var(--gold2);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+ 
+.s-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4vw, 46px);
+  font-weight: 600; line-height: 1.1;
+  color: var(--white);
+}
+ 
+/* ── SITUACIÓN ACTUAL — GOOGLE MAPS ── */
+.gmaps-section { background: var(--navy2); }
+ 
+.diagnostico-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin-bottom: 48px;
+}
+ 
+.diag-card {
+  padding: 36px 40px;
+  background: var(--navy3);
+  position: relative;
+  overflow: hidden;
+}
+ 
+.diag-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+}
+ 
+.diag-card.tiene::before { background: var(--green); }
+.diag-card.falta::before { background: var(--red); }
+ 
+.diag-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 2px;
+  margin-bottom: 20px;
+}
+ 
+.diag-badge.ok { background: rgba(46,125,82,0.15); color: #5DBE8A; border: 1px solid rgba(46,125,82,0.3); }
+.diag-badge.ko { background: rgba(192,57,43,0.15); color: #E87A6E; border: 1px solid rgba(192,57,43,0.3); }
+ 
+.diag-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 600;
+  color: var(--white); margin-bottom: 16px;
+}
+ 
+.diag-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+ 
+.diag-list li {
+  font-size: 13px; font-weight: 300;
+  color: var(--text2); line-height: 1.6;
+  padding-left: 20px; position: relative;
+}
+ 
+.diag-list.ok-list li::before { content: '✓'; position: absolute; left: 0; color: #5DBE8A; font-weight: 700; }
+.diag-list.ko-list li::before { content: '✗'; position: absolute; left: 0; color: #E87A6E; font-weight: 700; }
+ 
+/* ── PLAN POSICIONAMIENTO ── */
+.plan-section { background: var(--navy3); }
+ 
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 40px;
+}
+ 
+.plan-card {
+  background: var(--navy2);
+  border: 1px solid rgba(184,151,58,0.1);
+  border-radius: 2px;
+  padding: 28px 24px;
+  transition: border-color 0.25s, transform 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+ 
+.plan-card:hover {
+  border-color: rgba(184,151,58,0.35);
+  transform: translateY(-3px);
+}
+ 
+.plan-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+ 
+.plan-card:hover::before { opacity: 1; }
+ 
+.plan-step {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px; font-weight: 700;
+  color: rgba(184,151,58,0.15);
+  line-height: 1; margin-bottom: 12px;
+}
+ 
+.plan-icon { font-size: 26px; margin-bottom: 12px; }
+ 
+.plan-title {
+  font-size: 15px; font-weight: 600;
+  color: var(--white); margin-bottom: 8px;
+}
+ 
+.plan-text {
+  font-size: 12px; font-weight: 300;
+  color: var(--text2); line-height: 1.7;
+}
+ 
+.impacto-box {
+  background: linear-gradient(135deg, #0d1f10 0%, #0f2518 100%);
+  border: 1px solid rgba(46,125,82,0.3);
+  border-radius: 2px;
+  padding: 32px 40px;
+  display: flex; align-items: center; gap: 40px;
+}
+ 
+.impacto-icon { font-size: 48px; flex-shrink: 0; }
+ 
+.impacto-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 600;
+  color: var(--white); margin-bottom: 8px;
+}
+ 
+.impacto-text {
+  font-size: 13px; font-weight: 300;
+  color: var(--text2); line-height: 1.7;
+}
+ 
+/* ── WEB OFFER ── */
+.web-section { background: var(--navy2); }
+ 
+.web-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+ 
+.web-features {
+  display: flex; flex-direction: column; gap: 2px;
+}
+ 
+.feature-row {
+  display: flex; align-items: flex-start; gap: 20px;
+  padding: 24px 28px;
+  background: var(--navy3);
+  transition: background 0.2s;
+}
+ 
+.feature-row:hover { background: var(--navy4); }
+ 
+.feature-icon {
+  font-size: 28px; flex-shrink: 0;
+  width: 52px; height: 52px;
+  background: rgba(184,151,58,0.08);
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+}
+ 
+.feature-title {
+  font-size: 15px; font-weight: 600;
+  color: var(--white); margin-bottom: 5px;
+}
+ 
+.feature-text {
+  font-size: 12px; font-weight: 300;
+  color: var(--text2); line-height: 1.65;
+}
+ 
+/* PRICING CARD */
+.price-card {
+  background: linear-gradient(160deg, #0d1a27 0%, #162c44 100%);
+  border: 1px solid rgba(184,151,58,0.3);
+  border-radius: 2px;
+  padding: 40px 36px;
+  position: sticky;
+  top: 24px;
+}
+ 
+.price-card::before {
+  content: '';
+  display: block;
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold2), transparent);
+  margin-bottom: 32px;
+}
+ 
+.price-eyebrow {
+  font-size: 9px; font-weight: 600;
+  color: var(--gold2); letter-spacing: 0.3em;
+  text-transform: uppercase; margin-bottom: 20px;
+}
+ 
+.price-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 600;
+  color: var(--white); margin-bottom: 8px;
+  line-height: 1.2;
+}
+ 
+.price-desc {
+  font-size: 12px; font-weight: 300;
+  color: var(--text2); margin-bottom: 32px;
+  line-height: 1.6;
+}
+ 
+.price-items { list-style: none; margin-bottom: 28px; }
+ 
+.price-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 12px; font-weight: 300;
+  color: var(--text2);
+}
+ 
+.price-item:last-child { border-bottom: none; }
+ 
+.price-item::before { content: '→'; color: var(--gold); font-size: 11px; }
+ 
+.price-divider {
+  height: 1px;
+  background: rgba(184,151,58,0.2);
+  margin: 8px 0 24px;
+}
+ 
+.price-amount-label {
+  font-size: 9px; font-weight: 600;
+  color: var(--gold2); letter-spacing: 0.25em;
+  text-transform: uppercase; margin-bottom: 6px;
+}
+ 
+.price-amount {
+  font-family: 'Playfair Display', serif;
+  font-size: 52px; font-weight: 700;
+  color: var(--gold2); line-height: 1;
+  margin-bottom: 4px;
+}
+ 
+.price-mant {
+  font-size: 12px; color: var(--text2);
+  margin-bottom: 28px;
+  line-height: 1.5;
+}
+ 
+.price-mant strong { color: var(--gold3); }
+ 
+.btn-cta {
+  display: block; width: 100%;
+  font-family: 'Outfit', sans-serif;
+  font-size: 12px; font-weight: 700;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--navy);
+  background: var(--gold2);
+  border: none; padding: 16px;
+  cursor: pointer; border-radius: 2px;
+  text-align: center; text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+  margin-bottom: 12px;
+}
+ 
+.btn-cta:hover { background: var(--gold3); transform: translateY(-2px); }
+ 
+.btn-sec {
+  display: block; width: 100%;
+  font-family: 'Outfit', sans-serif;
+  font-size: 12px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--gold2);
+  background: transparent;
+  border: 1px solid rgba(184,151,58,0.35);
+  padding: 14px;
+  cursor: pointer; border-radius: 2px;
+  text-align: center; text-decoration: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+ 
+.btn-sec:hover { border-color: var(--gold2); background: rgba(184,151,58,0.06); }
+ 
+/* ── DIFERENCIAL 24/7 ── */
+.diferencial { background: var(--navy3); }
+ 
+.metrics-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  margin-bottom: 48px;
+}
+ 
+.met {
+  background: var(--navy2);
+  padding: 36px 24px;
+  text-align: center;
+  transition: background 0.2s;
+}
+ 
+.met:hover { background: var(--navy4); }
+ 
+.met-v {
+  font-family: 'Playfair Display', serif;
+  font-size: 64px; line-height: 1;
+  color: var(--gold2); letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+ 
+.met-l {
+  font-size: 11px; color: var(--text2);
+  text-transform: uppercase; letter-spacing: 0.12em;
+  line-height: 1.5;
+}
+ 
+.proof-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+ 
+.proof-item {
+  display: flex; align-items: flex-start; gap: 16px;
+  padding: 20px 24px;
+  background: var(--navy2);
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 2px;
+  transition: border-color 0.2s;
+}
+ 
+.proof-item:hover { border-color: rgba(184,151,58,0.2); }
+ 
+.proof-ico {
+  font-size: 22px; flex-shrink: 0;
+  width: 44px; height: 44px;
+  background: rgba(184,151,58,0.08);
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+}
+ 
+.proof-title {
+  font-size: 14px; font-weight: 600;
+  color: var(--white); margin-bottom: 4px;
+}
+ 
+.proof-text {
+  font-size: 12px; font-weight: 300;
+  color: var(--text2); line-height: 1.6;
+}
+ 
+/* ── CIERRE ── */
+.cierre {
+  background: var(--navy2);
+  text-align: center;
+  padding: 120px 64px;
+  position: relative;
+  overflow: hidden;
+}
+ 
+.cierre::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(184,151,58,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+ 
+.cierre-eyebrow {
+  font-size: 10px; font-weight: 600;
+  color: var(--gold2); letter-spacing: 0.35em;
+  text-transform: uppercase; margin-bottom: 28px;
+}
+ 
+.cierre-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 700; line-height: 1.05;
+  color: var(--white); margin-bottom: 28px;
+}
+ 
+.cierre-title em { font-style: italic; color: var(--gold2); }
+ 
+.cierre-text {
+  font-size: 16px; font-weight: 300;
+  color: var(--text2); max-width: 560px;
+  margin: 0 auto 48px; line-height: 1.8;
+}
+ 
+.cta-row {
+  display: flex; justify-content: center;
+  gap: 16px; flex-wrap: wrap;
+}
+ 
+.cta-main {
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--navy); background: var(--gold2);
+  border: none; padding: 18px 40px;
+  border-radius: 2px; cursor: pointer;
+  text-decoration: none; display: inline-block;
+  transition: background 0.2s, transform 0.15s;
+}
+ 
+.cta-main:hover { background: var(--gold3); transform: translateY(-2px); }
+ 
+.cta-alt {
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--gold2);
+  border: 1px solid rgba(184,151,58,0.4);
+  padding: 18px 40px; border-radius: 2px;
+  cursor: pointer; text-decoration: none;
+  display: inline-block;
+  transition: border-color 0.2s, background 0.2s;
+  background: transparent;
+}
+ 
+.cta-alt:hover { border-color: var(--gold2); background: rgba(184,151,58,0.06); }
+ 
+/* ── FOOTER ── */
+footer {
+  background: #080f17;
+  padding: 36px 64px;
+  border-top: 1px solid rgba(255,255,255,0.04);
+  display: flex; justify-content: space-between; align-items: center;
+}
+ 
+.footer-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; color: var(--gold2);
+  letter-spacing: 0.08em;
+}
+ 
+.footer-sub {
+  font-size: 10px; color: var(--text2);
+  letter-spacing: 0.15em; text-transform: uppercase;
+  margin-top: 4px;
+}
+ 
+.footer-info {
+  font-size: 11px; color: var(--text2);
+  text-align: right; line-height: 1.9;
+}
+ 
+.footer-info a { color: var(--goldpale); text-decoration: none; }
+ 
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .cover,section,footer{ padding-left:32px; padding-right:32px; }
+  .diagnostico-grid,.plan-grid,.web-grid,.metrics-row,.proof-grid{ grid-template-columns:1fr; }
+  .plan-grid{ grid-template-columns:1fr 1fr; }
+  .metrics-row{ grid-template-columns:1fr 1fr; }
+  .impacto-box{ flex-direction:column; gap:16px; }
+  footer{ flex-direction:column; gap:20px; text-align:center; }
+  .footer-info{ text-align:center; }
+}
+ 
+@media(max-width:600px){
+  .cover,.cover-hero{ padding:32px 20px; }
+  section{ padding:56px 20px; }
+  .cover-bottom{ flex-direction:column; gap:16px; }
+  .plan-grid{ grid-template-columns:1fr; }
+  .cta-row{ flex-direction:column; align-items:center; }
+  footer{ padding:28px 20px; }
+}
+</style>
+</head>
+<body>
+ 
+<!-- ═══════════════════════════════════════════
+     PORTADA
+═══════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-top">
+    <div class="studio-badge">
+      <div class="studio-icon">FC</div>
+      <div>
+        <div class="studio-name">Franco Carreño</div>
+        <div class="studio-sub">IA Studio · Presencia Digital</div>
+      </div>
+    </div>
+    <div class="cover-pill">Propuesta Confidencial · 2026</div>
+  </div>
+ 
+  <div class="cover-hero">
+    <div class="cover-eyebrow">Solución Digital Profesional</div>
+    <h1 class="cover-title">
+      Estudio Jurídico<br>
+      <em>Ramiro Tapia</em>
+    </h1>
+    <p class="cover-subtitle">
+Una estrategia digital completa para fortalecer su presencia profesional
+en La Rioja: optimización en Google Maps, mayor confianza digital y una web
+que trabaja para usted las 24 horas, los 7 días de la semana.
+    </p>
+    <div class="cover-chips">
+      <span class="chip">Optimización Google Maps</span>
+      <span class="chip">Sitio Web Profesional</span>
+      <span class="chip">Contacto 24/7</span>
+      <span class="chip">100% Responsive</span>
+    </div>
+  </div>
+ 
+  <div class="cover-bottom">
+    <div class="cover-client">
+      Preparado para
+      <strong>Escribano Ramiro Tapia</strong>
+    </div>
+    <div class="cover-date">La Rioja Capital · Junio 2026</div>
+  </div>
+</div>
+ 
+<div class="gold-rule"></div>
+ 
+<!-- ═══════════════════════════════════════════
+     BLOQUE A — GOOGLE MAPS
+═══════════════════════════════════════════ -->
+<section class="gmaps-section">
+  <div class="s-header">
+    <div class="s-num">A</div>
+    <div>
+      <div class="s-label">Bloque A · Google Maps</div>
+      <h2 class="s-title">Su ficha hoy: dónde está<br>y qué le está costando</h2>
+    </div>
+  </div>
+ 
+  <div class="diagnostico-grid">
+    <div class="diag-card tiene">
+      <div class="diag-badge ok">✓ Lo que ya tiene</div>
+      <h3 class="diag-title">Puntos positivos detectados</h3>
+      <ul class="diag-list ok-list">
+        <li>Ficha activa en Google Maps con el nombre correcto: <strong style="color:var(--white)">ESTUDIO JURIDICO RAMIRO TAPIA</strong></li>
+        <li>Ubicación geolocalizada en La Rioja Capital</li>
+        <li>Fotos reales del estudio y fachada ya publicadas en la ficha</li>
+        <li><strong style="color:var(--white)">4 reseñas con puntuación perfecta de 5.0 ★★★★★</strong> — una base excelente</li>
+        <li>Aparece en búsquedas de escribanos y estudios jurídicos locales</li>
+        <li>Punto de partida muy sólido frente a competidores que no tienen ficha</li>
+      </ul>
+    </div>
+ 
+    <div class="diag-card falta">
+      <div class="diag-badge ko">✗ Lo que le falta</div>
+      <h3 class="diag-title">Oportunidades sin aprovechar</h3>
+      <ul class="diag-list ko-list">
+        <li>Sin sitio web vinculado → Google penaliza la ficha y baja en el ranking</li>
+        <li>Sin descripción del negocio con palabras clave estratégicas</li>
+        <li>Sin horarios completos ni categorías secundarias optimizadas</li>
+        <li>Solo 4 reseñas — con más volumen y frecuencia la ficha sube posiciones activamente</li>
+        <li>Sin sección de preguntas y respuestas (Q&A)</li>
+        <li>Sin publicaciones regulares en Google Business Profile</li>
+      </ul>
+    </div>
+  </div>
+ 
+  <p style="font-size:13px;color:var(--text2);font-weight:300;line-height:1.8;max-width:700px;padding:0 4px 0 0;">
+    <strong style="color:var(--gold3)">El problema concreto:</strong> cuando alguien busca
+    "escribano La Rioja" o "estudio jurídico La Rioja Capital" en Google, usted aparece,
+    pero la ficha aún no aprovecha todo su potencial. Sin descripción optimizada, sin web vinculada
+    y con pocas reseñas, Google la posiciona por debajo de lo que merece. Una ficha 100% completa
+    con sitio web genera confianza instantánea — y eso determina quién llama primero.
+  </p>
+</section>
+ 
+<div class="gold-rule"></div>
+ 
+<!-- ═══════════════════════════════════════════
+     PLAN POSICIONAMIENTO
+═══════════════════════════════════════════ -->
+<section class="plan-section">
+  <div class="s-header">
+    <div class="s-num">→</div>
+    <div>
+      <div class="s-label">Plan de acción</div>
+      <h2 class="s-title">Cómo fortalecemos<br>su presencia local</h2>
+    </div>
+  </div>
+ 
+  <div class="plan-grid">
+    <div class="plan-card">
+      <div class="plan-step">01</div>
+      <div class="plan-icon">📋</div>
+      <div class="plan-title">Optimización completa de la ficha</div>
+      <p class="plan-text">Completamos nombre, categoría principal (Escribano / Notaría), categorías secundarias (Estudio jurídico, Asesor legal), dirección, teléfono, sitio web y horarios detallados. Google premia las fichas 100% completas.</p>
+    </div>
+ 
+    <div class="plan-card">
+      <div class="plan-step">02</div>
+      <div class="plan-icon">✍️</div>
+      <div class="plan-title">Descripción con palabras clave</div>
+      <p class="plan-text">Redactamos una descripción profesional de 750 caracteres que incluya las palabras exactas que sus clientes buscan: escribano La Rioja, certificaciones, escrituras, sucesiones, poderes. Esto mejora su posición directamente.</p>
+    </div>
+ 
+    <div class="plan-card">
+      <div class="plan-step">03</div>
+      <div class="plan-icon">📸</div>
+      <div class="plan-title">Optimización de las fotos existentes</div>
+      <p class="plan-text">Ya tiene fotos del interior y fachada — un punto a favor. Las optimizamos: renombramos los archivos con palabras clave, agregamos descripciones geolocalidades y verificamos que aparezcan en el orden correcto. Google premia las fichas con fotos activas y actualizadas.</p>
+    </div>
+ 
+    <div class="plan-card">
+      <div class="plan-step">04</div>
+      <div class="plan-icon">⭐</div>
+      <div class="plan-title">Crecer en reseñas: de 4 a 20+</div>
+      <p class="plan-text">Tiene 4 reseñas con 5.0 perfectas — eso es una ventaja real. El siguiente paso es aumentar el volumen: le damos una plantilla de mensaje de WhatsApp para pedirle reseñas a clientes satisfechos. Las fichas con 15+ reseñas recientes tienen prioridad alta en el ranking local de Google.</p>
+    </div>
+ 
+    <div class="plan-card">
+      <div class="plan-step">05</div>
+      <div class="plan-icon">❓</div>
+      <div class="plan-title">Q&A y Preguntas frecuentes</div>
+      <p class="plan-text">Populamos la sección de preguntas y respuestas con consultas comunes: "¿Cuánto cuesta una escritura?", "¿Qué documentos necesito?". Esto aparece en los resultados y posiciona al estudio como autoridad del tema.</p>
+    </div>
+ 
+    <div class="plan-card">
+      <div class="plan-step">06</div>
+      <div class="plan-icon">🌐</div>
+      <div class="plan-title">Vinculación con el sitio web</div>
+      <p class="plan-text">El factor decisivo: Google le da prioridad a negocios que tienen sitio web vinculado a su ficha. El algoritmo local entiende que una empresa con web es más legítima. Este punto solo puede mejorar su posición hasta en 2 o 3 lugares.</p>
+    </div>
+  </div>
+ 
+  <div class="impacto-box">
+    <div class="impacto-icon">🏆</div>
+    <div>
+      <div class="impacto-title">Resultado esperado: mayor visibilidad en búsquedas locales</div>
+      <p class="impacto-text">
+        Combinando ficha completa, fotos optimizadas, reseñas, publicaciones y sitio web vinculado,
+el Estudio Jurídico Ramiro Tapia contará con una presencia digital más sólida y competitiva
+cuando alguien busque escribano o estudio jurídico en La Rioja. En un mercado donde muchos
+profesionales todavía no trabajan su presencia online, esto representa una ventaja clara para
+generar más confianza, más consultas y mejor posicionamiento local.
+      </p>
+    </div>
+  </div>
+</section>
+ 
+<div class="gold-rule"></div>
+ 
+<!-- ═══════════════════════════════════════════
+     BLOQUE B — EL SITIO WEB
+═══════════════════════════════════════════ -->
+<section class="web-section">
+  <div class="s-header">
+    <div class="s-num">B</div>
+    <div>
+      <div class="s-label">Bloque B · El Sitio Web</div>
+      <h2 class="s-title">Una web que trabaja<br>cuando usted descansa</h2>
+    </div>
+  </div>
+ 
+  <div class="web-grid">
+    <div class="web-features">
+ 
+      <div class="feature-row">
+        <div class="feature-icon">🕐</div>
+        <div>
+          <div class="feature-title">Disponible las 24 horas, los 7 días</div>
+          <p class="feature-text">Su oficina tiene horario. Su web, no. A las 11 de la noche, cuando alguien necesita un escribano para el día siguiente, puede encontrar su información, leer sus servicios y enviarle un mensaje por WhatsApp. Ese cliente no se lo lleva la competencia.</p>
+        </div>
+      </div>
+ 
+      <div class="feature-row">
+        <div class="feature-icon">📱</div>
+        <div>
+          <div class="feature-title">100% responsive · Funciona en cualquier dispositivo</div>
+          <p class="feature-text">El 80% de las búsquedas locales se hacen desde el celular. El sitio se adapta perfectamente a cualquier pantalla: celular, tablet y computadora. Sus clientes tendrán una experiencia impecable sin importar desde dónde lo consulten.</p>
+        </div>
+      </div>
+ 
+      <div class="feature-row">
+        <div class="feature-icon">💬</div>
+        <div>
+          <div class="feature-title">Contacto directo sin fricción</div>
+          <p class="feature-text">Botón de WhatsApp visible en toda la web para que el cliente pase directo a usted en un toque. Sin formularios complicados, sin esperar. El cliente que consulta rápido, contrata rápido.</p>
+        </div>
+      </div>
+ 
+      <div class="feature-row">
+        <div class="feature-icon">⚖️</div>
+        <div>
+          <div class="feature-title">Diseño que transmite autoridad legal</div>
+          <p class="feature-text">La web que le mostré como referencia tiene un diseño sobrio, elegante y profesional — exactamente lo que un cliente espera ver antes de confiar sus escrituras, sucesiones o poderes a un profesional. La imagen importa tanto como la trayectoria.</p>
+        </div>
+      </div>
+ 
+      <div class="feature-row">
+        <div class="feature-icon">📍</div>
+        <div>
+          <div class="feature-title">Google Maps integrado + SEO local</div>
+          <p class="feature-text">El sitio incluye su ubicación integrada, el teléfono, el horario y las palabras clave que Google necesita para posicionarlo. Esto, vinculado a su ficha, es el combo perfecto para ser el primero que aparece en La Rioja.</p>
+        </div>
+      </div>
+ 
+      <div class="feature-row">
+        <div class="feature-icon">🔒</div>
+        <div>
+          <div class="feature-title">Secciones esenciales para un estudio notarial</div>
+          <p class="feature-text">Presentación profesional, áreas de práctica (escrituras, sucesiones, poderes, certificaciones, autenticaciones), datos de contacto, ubicación y WhatsApp. Todo lo que un cliente necesita para decidir contratarlo.</p>
+        </div>
+      </div>
+ 
+    </div>
+ 
+    <!-- PRICING -->
+    <div class="price-card">
+      <div class="price-eyebrow">Propuesta económica · Paquete completo</div>
+      <div class="price-name">Web Profesional para Estudio Jurídico</div>
+      <p class="price-desc">Todo lo necesario para tener presencia digital de primera desde el primer día.</p>
+ 
+      <ul class="price-items">
+        <li class="price-item">Diseño y desarrollo del sitio web</li>
+        <li class="price-item">Responsive (móvil, tablet, PC)</li>
+        <li class="price-item">Integración con WhatsApp</li>
+        <li class="price-item">Google Maps embebido</li>
+        <li class="price-item">SEO básico incluido</li>
+        <li class="price-item">Optimización Google Business (Maps)</li>
+        <li class="price-item">Dominio + hosting primer mes</li>
+        <li class="price-item">Capacitación de uso</li>
+      </ul>
+ 
+      <div class="price-divider"></div>
+ 
+      <div class="price-amount-label">Inversión única</div>
+      <div class="price-amount">$180.000</div>
+      <p class="price-mant">
+        + <strong>$45.000 / mes</strong> mantenimiento web<br>
+        <span style="font-size:11px;color:var(--gray)">Actualizaciones, soporte técnico, hosting y seguridad incluidos.</span>
+      </p>
+ 
+      <a href="https://wa.me/5493804313064?text=Hola%20Franco%2C%20quiero%20avanzar%20con%20la%20propuesta%20para%20el%20Estudio%20Juridico%20Tapia" class="btn-cta" target="_blank">
+        Quiero avanzar →
+      </a>
+          </div>
+  </div>
+</section>
+ 
+<div class="gold-rule"></div>
+ 
+<!-- ═══════════════════════════════════════════
+     POR QUÉ AHORA
+═══════════════════════════════════════════ -->
+<section class="diferencial">
+  <div class="s-header">
+    <div class="s-num">→</div>
+    <div>
+      <div class="s-label">El argumento decisivo</div>
+      <h2 class="s-title">¿Por qué una web cambia<br>las reglas del juego?</h2>
+    </div>
+  </div>
+ 
+  <div class="metrics-row">
+    <div class="met">
+      <div class="met-v">24/7</div>
+      <div class="met-l">Disponible sin<br>depender del horario</div>
+    </div>
+    <div class="met">
+  <div class="met-v">↑</div>
+<div class="met-l">Mejor presencia local<br>con ficha + web</div>
+    </div>
+    <div class="met">
+<div class="met-v">+V</div>
+<div class="met-l">Mayor visibilidad<br>en búsquedas locales</div>
+    </div>
+    <div class="met">
+      <div class="met-v">0</div>
+      <div class="met-l">Competidores en La Rioja<br>con web profesional</div>
+    </div>
+  </div>
+ 
+  <div class="proof-grid">
+    <div class="proof-item">
+      <div class="proof-ico">🔍</div>
+      <div>
+        <div class="proof-title">La búsqueda ya está pasando</div>
+        <p class="proof-text">Cuando alguien necesita un escribano, lo busca en Google. No pregunta a vecinos, no llama al azar. Si no lo encuentra con una presencia sólida, llama al que sí aparece bien posicionado.</p>
+      </div>
+    </div>
+ 
+    <div class="proof-item">
+      <div class="proof-ico">🤝</div>
+      <div>
+        <div class="proof-title">La web genera confianza antes del primer contacto</div>
+        <p class="proof-text">Un cliente que ve su web con sus servicios, su trayectoria y sus datos llega a la primera consulta ya convencido. La web hace el trabajo de presentación que antes hacía el boca a boca.</p>
+      </div>
+    </div>
+ 
+    <div class="proof-item">
+      <div class="proof-ico">⏰</div>
+      <div>
+        <div class="proof-title">Sin límite de horario para consultas</div>
+        <p class="proof-text">Una consulta a las 11pm no queda perdida. El cliente puede leer sus servicios, enviar un mensaje y esperar respuesta. Usted no pierde esa consulta por estar cerrado — algo que hoy ocurre y no se puede medir.</p>
+      </div>
+    </div>
+ 
+    <div class="proof-item">
+      <div class="proof-ico">💼</div>
+      <div>
+        <div class="proof-title">Imagen profesional que diferencia</div>
+        <p class="proof-text">En La Rioja, prácticamente ningún escribano tiene web propia. Ser el primero en tenerla lo posiciona automáticamente como el profesional más serio y moderno del mercado. Esa brecha se agranda cada mes.</p>
+      </div>
+    </div>
+ 
+    <div class="proof-item">
+      <div class="proof-ico">📲</div>
+      <div>
+        <div class="proof-title">Contacto instantáneo por WhatsApp</div>
+        <p class="proof-text">El botón de WhatsApp conecta al cliente con usted en un segundo. Sin buscar el número, sin copiar, sin errores. El cliente que contacta rápido, avanza. El que tiene que buscar el número, muchas veces no llama.</p>
+      </div>
+    </div>
+ 
+    <div class="proof-item">
+      <div class="proof-ico">📈</div>
+      <div>
+        <div class="proof-title">Inversión que se paga sola</div>
+        <p class="proof-text">Con una sola escritura o trámite notarial generado gracias a la web, la inversión inicial ya está recuperada. Desde ahí, todo lo que venga es ganancia pura sobre una infraestructura que trabaja todos los días.</p>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<div class="gold-rule"></div>
+ 
+<!-- ═══════════════════════════════════════════
+     CIERRE
+═══════════════════════════════════════════ -->
+<section class="cierre">
+  <div class="cierre-eyebrow">¿Arrancamos?</div>
+  <h2 class="cierre-title">
+    Su estudio merece<br>
+    <em>estar donde están sus clientes.</em>
+  </h2>
+  <p class="cierre-text">
+    Cada día sin presencia digital es un cliente que fue a otro escribano.
+    El momento de cambiarlo es ahora, y el proceso es más simple de lo que imagina.
+    Lo acompañamos en cada paso.
+  </p>
+  <div class="cta-row">
+    <a href="https://wa.me/5493804313064?text=Hola%20Franco%2C%20quiero%20avanzar%20con%20la%20propuesta%20para%20el%20Estudio%20Juridico%20Tapia" class="cta-main" target="_blank">
+      Hablemos por WhatsApp →
+    </a>
+    <a>
+  </div>
+</section>
+ 
+<footer>
+  <div>
+    <div class="footer-brand">Franco Carreño</div>
+    <div class="footer-sub">IA Studio · Automatización & Presencia Web · La Rioja</div>
+  </div>
+  <div class="footer-info">
+    Propuesta confidencial preparada exclusivamente para<br>
+    <strong style="color:var(--white)">Escribano Ramiro Tapia — La Rioja Capital</strong><br>
+    <a href="mailto:francocarreno.iastudio@gmail.com">francocarreno.iastudio@gmail.com</a>
+  </div>
+</footer>
+ 
+</body>
+</html>
